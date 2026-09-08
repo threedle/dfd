@@ -18,6 +18,11 @@ scikit-robot-pyrender
 # Mesh simplification
 fast-simplification
 
+# Gaussian-splat I/O and rasterization (distillation_gs.py).
+# NeRF support (distillation_nerf.py) additionally needs nerfstudio — see README.
+gsplat
+plyfile
+
 # Visualization and ML utilities
 polyscope
 scikit-learn

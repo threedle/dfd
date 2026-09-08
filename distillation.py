@@ -81,7 +81,7 @@ def load_mesh(
     elif meshpath.endswith(".ply"):
         import trimesh
 
-        tm = trimesh.load(meshpath)
+        tm = trimesh.load(meshpath, process=False)
         verts = torch.from_numpy(cube_normalize(np.array(tm.vertices))).float()
         faces = torch.from_numpy(np.array(tm.faces)).long()
         vertex_colors = torch.ones_like(verts) * 0.8
@@ -214,7 +214,7 @@ def barycentric_distillation(
     torch.backends.cudnn.benchmark = True
 
     from pathlib import Path
-    Path(savedir).mkdir(parents=True, exist_ok=True)
+    Path(savedir).mkdir(mode=0o777, parents=True, exist_ok=True)
 
     if overwrite:
         clear_directory(savedir)
@@ -224,7 +224,7 @@ def barycentric_distillation(
         return None, None
 
     cachedir = os.path.join(savedir, "cache")
-    Path(cachedir).mkdir(parents=True, exist_ok=True)
+    Path(cachedir).mkdir(mode=0o777, parents=True, exist_ok=True)
 
     if reduction > 0:
         if timing:
@@ -731,8 +731,8 @@ def barycentric_distillation(
     from utils import gen_elev_azim, get_pos_from_elev
     import math
 
-    elev_samples = 1
-    azim_samples = 6
+    elev_samples = 2
+    azim_samples = 12
     start_elev = math.radians(0)
     end_elev = math.radians(30)
     start_azim = math.radians(0)
@@ -751,6 +751,7 @@ def barycentric_distillation(
     ps.set_allow_headless_backends(True)
     ps.init()
     ps.remove_all_structures()
+    ps.set_ground_plane_mode('shadow_only')
 
     ps_mesh = ps.register_surface_mesh(
         meshname,

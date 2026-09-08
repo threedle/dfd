@@ -21,6 +21,9 @@ package.json
 package-lock.json
 node_modules/
 test*
+# ...but the committed self-checks the README points users at
+!test_repdistill.py
+!scripts/reptransfer/test_reptransfer.py
 .polyscope*
 
 # Byte-compiled / optimized / DLL files
