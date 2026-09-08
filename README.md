@@ -3,7 +3,7 @@
 <a href="https://arxiv.org/abs/2601.12527"><img src="https://img.shields.io/badge/arXiv-2601.12527-b31b1b.svg" height="22"></a>
 <a href="https://threedle.github.io/dfd"><img src="https://img.shields.io/badge/Project-Page-blue.svg" height="22"></a>
 
-<img src="assets/teaser.png" width="100%">
+<img src="assets/teaser.png" width="80%">
 
 Official implementation of CVPR 2026 paper "Deep Feature Deformation Weights".
 
