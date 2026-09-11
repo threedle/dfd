@@ -1,4 +1,4 @@
-# Deep Feature Deformation Weights
+# Deep Feature Deformation Weights (CVPR 2026 Highlight)
 
 <a href="https://arxiv.org/abs/2601.12527"><img src="https://img.shields.io/badge/arXiv-2601.12527-b31b1b.svg" height="22"></a>
 <a href="https://threedle.github.io/dfd"><img src="https://img.shields.io/badge/Project-Page-blue.svg" height="22"></a>
